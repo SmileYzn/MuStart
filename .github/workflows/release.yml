@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar (Release x64)
+        shell: cmd
+        run: .\build.bat
+
+      - name: Guardar o executável
+        uses: actions/upload-artifact@v4
+        with:
+          name: MuStart-x64
+          path: bin/MuStart.exe
+          if-no-files-found: error
+
+      # Pull requests só compilam; a Release sai apenas da main
+      - name: Publicar Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.0.${{ github.run_number }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" bin/MuStart.exe --clobber
+          else
+            gh release create "$TAG" bin/MuStart.exe --target "$GITHUB_SHA" --title "MuStart $TAG" --generate-notes
+          fi

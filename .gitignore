@@ -1,0 +1,14 @@
+# Saída da compilação
+bin/
+obj/
+
+# Dados gerados pelo MuStart
+MuStart.xml
+MuStart.xml.tmp
+*.log
+*.log.old
+
+# Editores
+.vs/
+.vscode/
+*.user

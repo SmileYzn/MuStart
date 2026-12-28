@@ -1,0 +1,64 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "../src/resource.h"
+
+IDI_APP ICON "MuStart.ico"
+1 RT_MANIFEST "app.manifest"
+
+IDD_SETTINGS DIALOGEX 0, 0, 236, 98
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Configurações"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "Tempo de verificação (segundos):", -1, 8, 11, 128, 8
+    EDITTEXT        IDC_CHECK_EDIT, 140, 9, 88, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_CHECK_SPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 218, 9, 10, 12
+    LTEXT           "Atraso entre aplicativos (ms):", -1, 8, 31, 128, 8
+    EDITTEXT        IDC_DELAY_EDIT, 140, 29, 88, 12, ES_NUMBER | ES_AUTOHSCROLL
+    CONTROL         "", IDC_DELAY_SPIN, UPDOWN_CLASS, UDS_SETBUDDYINT | UDS_ALIGNRIGHT | UDS_AUTOBUDDY | UDS_ARROWKEYS | UDS_NOTHOUSANDS, 218, 29, 10, 12
+    LTEXT           "Modo da janela:", -1, 8, 51, 128, 8
+    COMBOBOX        IDC_MODE, 140, 49, 88, 60, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK", IDOK, 124, 76, 50, 15
+    PUSHBUTTON      "Cancelar", IDCANCEL, 178, 76, 50, 15
+END
+
+IDD_PROPS DIALOGEX 0, 0, 300, 100
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Propriedades"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "Nome:", -1, 8, 11, 48, 8
+    EDITTEXT        IDC_NAME, 60, 9, 232, 12, ES_AUTOHSCROLL
+    LTEXT           "Caminho:", -1, 8, 29, 48, 8
+    EDITTEXT        IDC_PATH, 60, 27, 180, 12, ES_AUTOHSCROLL
+    PUSHBUTTON      "Procurar...", IDC_BROWSE, 244, 26, 48, 14
+    LTEXT           "Parâmetros:", -1, 8, 47, 48, 8
+    EDITTEXT        IDC_PARAMS, 60, 45, 232, 12, ES_AUTOHSCROLL
+    LTEXT           "", IDC_NOTE, 60, 62, 232, 10
+    DEFPUSHBUTTON   "OK", IDOK, 188, 80, 50, 15
+    PUSHBUTTON      "Cancelar", IDCANCEL, 242, 80, 50, 15
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041604b0"
+        BEGIN
+            VALUE "FileDescription", "MuStart"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "OriginalFilename", "MuStart.exe"
+            VALUE "ProductName", "MuStart"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x416, 1200
+    END
+END
